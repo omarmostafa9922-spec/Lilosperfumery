@@ -124,7 +124,7 @@ function render(){
   link();
 }
 function link(){
-  var lines=Object.keys(cart).filter(function(k){return cart[k]>0}).map(function(k){var p=items[k];return "• "+p.name+" "+p.size+" × "+cart[k]+" = "+p.price*cart[k]+(p.scents?"\n   Scents:\n"+p.scents.map(function(name,i){return "   "+(i+1)+". "+name}).join("\n"):"")});
+  var lines=Object.keys(cart).filter(function(k){return cart[k]>0}).map(function(k){var p=items[k];return "• "+(p.scents?"*Discovery Set* (6 × 5 ml)":"*"+p.name+"*")+(p.size?" "+p.size:"")+" × "+cart[k]+" = "+p.price*cart[k]+(p.scents?"\n   Scents:\n"+p.scents.map(function(name,i){return "   "+(i+1)+". *"+name+"*"}).join("\n"):"")});
   var msg="New order from Lilo’s 🛍️\n"+lines.join("\n")+"\nTotal: "+sum()+" EGP\n\nName: "+$("name").value+"\nPhone: "+$("phone").value+"\nAddress: "+$("addr").value+($("note").value?"\nNotes: "+$("note").value:"");
   $("send").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);
 }

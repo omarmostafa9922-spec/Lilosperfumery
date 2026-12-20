@@ -96,7 +96,7 @@ function build(){
     });
     h+='</div></div>';
   });
-  h+='<div class="sec" data-t="d"><h2>Discovery Set</h2><div class="pr">6 × 5 ml · Men’s, Women’s or Mix = 250 EGP · choose any 6 scents from the store</div><div class="grid"><div class="card"><img class="ph" src="images-hd/1000516019.webp" alt="LILO’s Discovery Set – six 5 ml perfume samples" loading="lazy"><h3>6 × 5 ml Discovery Set</h3><div class="mut">250 EGP</div><button class="add" onclick="openD()">Choose your 6 scents</button></div></div></div>';
+  h+='<div class="sec" data-t="d"><h2>Discovery Set</h2><div class="pr">6 × 5 ml · Men’s, Women’s or Mix = 250 EGP · choose any 6 scents from the store</div><div class="grid"><div class="card"><img class="ph" src="images-hd/discovery-set-text.webp" alt="LILO’s Discovery Set – six 5 ml perfume samples" loading="lazy"><h3>6 × 5 ml Discovery Set</h3><div class="mut">250 EGP</div><button class="add" onclick="openD()">Choose your 6 scents</button></div></div></div>';
   $("list").innerHTML=h;
 }
 function pick(btn){Array.prototype.forEach.call(btn.parentNode.children,function(x){x.classList.remove("on")});btn.classList.add("on")}

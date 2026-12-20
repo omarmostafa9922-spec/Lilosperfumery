@@ -114,7 +114,7 @@ function openD(){
 function tog(b){var n=b.getAttribute('data-n'),i=sel.indexOf(n);if(i>=0){sel.splice(i,1);b.classList.remove('on')}else if(sel.length<6){sel.push(n);b.classList.add('on')}updD()}
 function updD(){$("dc").textContent="Selected "+sel.length+" / 6";var b=$("dadd");b.disabled=sel.length!=6;b.style.opacity=sel.length==6?1:.5}
 function closeD(){$("dm").style.display="none"}
-function addD(){if(sel.length!=6)return;dn++;var k="d"+dn;items[k]={name:"Discovery Set (6 × 5 ml)",size:"",price:250,detail:sel.join(", ")};closeD();chg(k,1)}
+function addD(){if(sel.length!=6)return;dn++;var k="d"+dn;items[k]={name:"Discovery Set (6 × 5 ml)",size:"",price:250,detail:sel.join(", "),scents:sel.slice()};closeD();chg(k,1)}
 function chg(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);render()}
 function sum(){var s=0;for(var k in cart)s+=items[k].price*cart[k];return s}
 function render(){
@@ -124,7 +124,7 @@ function render(){
   link();
 }
 function link(){
-  var lines=Object.keys(cart).filter(function(k){return cart[k]>0}).map(function(k){var p=items[k];return "• "+p.name+" "+p.size+" × "+cart[k]+" = "+p.price*cart[k]+(p.detail?"\n   Scents: "+p.detail:"")});
+  var lines=Object.keys(cart).filter(function(k){return cart[k]>0}).map(function(k){var p=items[k];return "• "+p.name+" "+p.size+" × "+cart[k]+" = "+p.price*cart[k]+(p.scents?"\n   Scents:\n"+p.scents.map(function(name,i){return "   "+(i+1)+". "+name}).join("\n"):"")});
   var msg="New order from Lilo’s 🛍️\n"+lines.join("\n")+"\nTotal: "+sum()+" EGP\n\nName: "+$("name").value+"\nPhone: "+$("phone").value+"\nAddress: "+$("addr").value+($("note").value?"\nNotes: "+$("note").value:"");
   $("send").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);
 }

@@ -85,6 +85,7 @@ function $(i){return document.getElementById(i)}
 function tab(t){
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')==t)});
   Array.prototype.forEach.call(document.querySelectorAll('.sec'),function(x){var d=x.getAttribute('data-t');x.style.display=(d==t)?'block':'none'});
+  window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 function build(){
   var h="";

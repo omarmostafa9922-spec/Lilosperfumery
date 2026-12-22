@@ -83,6 +83,31 @@ input,textarea{width:100%;margin:5px 0;padding:10px;border:1px solid var(--bd);b
 .note-row[aria-expanded="true"] .note-text{white-space:normal;overflow-wrap:anywhere}
 .note-row[aria-expanded="true"]::after{content:"⌃"}
 .note-row:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+
+/* Fragrance pyramid */
+.show-notes{width:100%;min-height:40px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:9px;font-size:.85rem;font-weight:900;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:8px}
+.show-notes span{font-size:1.1em}
+.show-notes:focus-visible,.notes-close:focus-visible{outline:2px solid #f4d589;outline-offset:3px}
+#notesDialog{box-sizing:border-box;width:min(94vw,560px);max-width:calc(100vw - 20px);max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain;color:#f8ecd5;background:radial-gradient(ellipse at top,#352415 0%,#16110d 56%,#0c0907 100%);border:1px solid #c69b4a;border-radius:18px;padding:16px;box-shadow:0 20px 60px #0009;line-height:1.35;scrollbar-color:#b08a3e #19120c}
+#notesDialog::backdrop{background:rgba(0,0,0,.75)}
+#notesDialog.fallback[open]{position:fixed;inset:0;z-index:100;margin:auto;box-shadow:0 0 0 100vmax #000b}
+body.notes-open{overflow:hidden}
+.notes-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.notes-head h2{margin:0;color:#f6dc99;font-size:1.25rem;line-height:1.3}
+.notes-head p{font-size:.75rem;color:#d7bb7e;margin:0 0 3px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.notes-close{flex:none;width:38px;height:38px;padding:0;background:#251c12;color:#f4d589;border:1px solid #84612a;font-size:1.4rem;line-height:1}
+#notesPyramid{display:flex;flex-direction:column;align-items:center;gap:7px}
+.pyramid-tier{background:linear-gradient(160deg,#35271b,#1c150f);border:1px solid #9b7137;border-top:2px solid #d5a64f;border-radius:11px;padding:10px 6px 12px;width:100%;text-align:center}
+.pyramid-tier:first-child{width:80%}.pyramid-tier:nth-child(2){width:90%}
+.pyramid-tier h3{font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;color:#f4d589;font-weight:900}
+.ingredient-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 7px}
+.ingredient{display:flex;flex-direction:column;align-items:center;width:76px;gap:5px;line-height:1.2;font-size:.72rem;font-weight:700;overflow-wrap:anywhere}
+.ingredient-photo{display:block;width:58px;height:58px;border-radius:50%;border:1px solid #c9a35c;background-size:600% 600%;background-repeat:no-repeat;background-color:#271c11;box-shadow:0 2px 6px #0006}
+.ingredient-photo.atlas-a{background-image:url("images-hd/notes-atlas-a.webp")}
+.ingredient-photo.atlas-b{background-image:url("images-hd/notes-atlas-b.webp")}
+.ingredient-photo.abstract{background:radial-gradient(circle at 37% 31%,#f3d698 0%,#91662d 25%,#3b2819 55%,#110d09 80%);display:grid;place-items:center;color:#f6dc99;font-size:24px}
+.notes-caption{text-align:center;font-size:.68rem;color:#d5ba8a;line-height:1.4;margin:12px 0 0}
+@media(max-width:480px){#notesDialog{padding:12px 9px}.ingredient{width:63px;font-size:.68rem}.ingredient-photo{width:49px;height:49px}.ingredient-grid{gap:9px 3px}.pyramid-tier:first-child{width:86%}.pyramid-tier:nth-child(2){width:94%}.notes-head h2{font-size:1.1rem}.show-notes{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -105,6 +130,7 @@ input,textarea{width:100%;margin:5px 0;padding:10px;border:1px solid var(--bd);b
 </main>
 <div id="bar" onclick="document.getElementById('cartbox').scrollIntoView({behavior:'smooth'})"><span id="barTxt"></span><b>Checkout ›</b></div>
 <div id="dm"><div class="sheet"><div class="top"><b>Build your Discovery Set</b><button onclick="closeD()">✕</button></div><div class="mut">Pick any 6 scents from the store · 5 ml each · 250 EGP</div><div id="dc" style="font-weight:700;margin-top:6px"></div><div id="dl"></div><button id="dadd" onclick="addD()">Add set to cart · 250 EGP</button></div></div>
+<dialog id="notesDialog" aria-labelledby="notesTitle"><div class="notes-head"><div><p>Fragrance Pyramid</p><h2 id="notesTitle"></h2></div><button class="notes-close" type="button" aria-label="Close notes" onclick="closeNotes()">×</button></div><div id="notesPyramid"></div><p class="notes-caption">Illustrative ingredient images and representative accords.</p></dialog>
 <script>
 var WA_NUMBER="201019988992";
 var C=[["Men’s Collection",350,600,["Stronger With You Intensly","Ultra Male","Le Male Elixir","Spicebomb","The One","Black Xs Lexus","Pi Givenchy"]],["Women’s Collection",350,600,["Bombshell","Good Girl","Very Sexy","Fantasy","Burberry Her","Very Sexy Now"]],["Signature Collection",400,700,["Tobacco Vanille","Bleu De Chanel L’Exclusiv","Omber Leather","Noir Extreme","Tuxedo","Valentino Uomo Born In Roma Intense","Paradigme"]],["Elegance Collection",400,700,["Delina Exclusif By PDM","Kayali Eden Juciy Apple","Roses Vanille","Kayali Vanilla 28","Kayali Yum Boujee Marshmallow"]],["Unisex Collection",400,700,["Baccarat Rouge","Bianco Latte","Imperial Valley","Black Orchid","Musk Powder"]],["Prestige Collection",450,800,["Altair by PDM","Layton By PDM","Naxos By Xerjoff","Purpose 50","Smoking Hot","Oud Maracujá","Alexandria II","Stellar Times","Ombre Nomade","Megamare"]],["Women’s Prestige Collection",450,800,["Guidance","Pure Musc"]],["Unisex Prestige Collection",450,800,["Vanilla Powder"]]];
@@ -126,14 +152,42 @@ function build(){
     h+='<div class="sec" data-t="'+T[ci]+'"><h2>'+c[0]+'</h2><div class="pr">50 ml = '+c[1]+' EGP · 100 ml = '+c[2]+' EGP</div><div class="grid">';
     c[3].forEach(function(n,i){
       items[ci+"-"+i+"-50"]={name:n,size:"50 ml",price:c[1]};items[ci+"-"+i+"-100"]={name:n,size:"100 ml",price:c[2]};
-      h+='<div class="card" data-k="'+ci+'-'+i+'">'+(IMGS[n]?'<img class="ph" src="'+IMGS[n]+'" alt="'+n+'" loading="lazy">':'<div class="ph">✨</div>')+'<h3>'+n+'</h3><div class="notes">'+(NOTES[n]||[]).map(function(note,j){return '<button type="button" class="note-row" aria-expanded="false" onclick="toggleNote(this)"><span class="note-text"><strong>'+['Top Notes','Heart Notes','Base Notes'][j]+':</strong> <span>'+note+'</span></span></button>'}).join('')+'</div><div class="sz"><button class="on" data-s="50" onclick="pick(this)"'+(isOutOfStock(n)?' disabled':'')+'><span class="size-label">50 ml</span><span class="size-price">'+c[1]+' EGP</span></button><button data-s="100" onclick="pick(this)"'+(isOutOfStock(n)?' disabled':'')+'><span class="size-label">100 ml</span><span class="size-price">'+c[2]+' EGP</span></button></div>'+(isOutOfStock(n)?'<button class="add soldout" disabled>Out of Stock</button>':'<button class="add" onclick="addc(this)">🛒 Add to Cart</button>')+'</div>';
+      h+='<div class="card" data-k="'+ci+'-'+i+'">'+(IMGS[n]?'<img class="ph" src="'+IMGS[n]+'" alt="'+n+'" loading="lazy">':'<div class="ph">✨</div>')+'<h3>'+n+'</h3><button type="button" class="show-notes" aria-haspopup="dialog" onclick="openNotes(this)">Show Notes <span aria-hidden="true">⌄</span></button><div class="sz"><button class="on" data-s="50" onclick="pick(this)"'+(isOutOfStock(n)?' disabled':'')+'><span class="size-label">50 ml</span><span class="size-price">'+c[1]+' EGP</span></button><button data-s="100" onclick="pick(this)"'+(isOutOfStock(n)?' disabled':'')+'><span class="size-label">100 ml</span><span class="size-price">'+c[2]+' EGP</span></button></div>'+(isOutOfStock(n)?'<button class="add soldout" disabled>Out of Stock</button>':'<button class="add" onclick="addc(this)">🛒 Add to Cart</button>')+'</div>';
     });
     h+='</div></div>';
   });
   h+='<div class="sec" data-t="d"><h2>Discovery Set</h2><div class="pr">6 × 5 ml · Men’s, Women’s or Mix = 250 EGP · choose any 6 scents from the store</div><div class="grid"><div class="card"><img class="ph" src="images-hd/discovery-set-6x5.webp" alt="LILO’s Discovery Set – six 5 ml perfume samples" loading="lazy"><h3>6 × 5 ml Discovery Set</h3><div class="mut">250 EGP</div><button class="add" onclick="openD()">Choose your 6 scents</button></div></div></div>';
   $("list").innerHTML=h;
 }
-function toggleNote(btn){var opened=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",opened?"false":"true")}
+var NOTE_PHOTO_MAP={"Pink Pepper":[0,16],"Chestnut":[1,19],"Lavender":[0,6],"Sage":[1,1],"Cinnamon":[0,7],"Vanilla":[0,0],"Amberwood":[0,2],"Pear":[0,21],"Bergamot":[0,1],"Mint":[0,22],"Clary Sage":[1,1],"Amber":[0,2],"Cedar":[0,17],"Patchouli":[0,4],"Benzoin":[0,11],"Honey":[0,23],"Tobacco":[0,18],"Tonka Bean":[0,8],"Grapefruit":[0,19],"Saffron":[0,12],"Paprika":[1,2],"Leather":[0,24],"Vetiver":[0,30],"Coriander":[1,0],"Basil":[1,4],"Ginger":[0,31],"Cardamom":[0,14],"Orange Blossom":[0,9],"Cedarwood":[0,17],"Lemon":[0,15],"Aquatic Accord":[1,32],"Cypriol":[0,20],"Woods":[0,20],"Mandarin":[0,25],"Pine Needle":[1,30],"Ironwood":[0,20],"Purple Passion Fruit":[1,12],"Shangri-La Peony":[1,9],"Vanilla Orchid":[1,10],"Italian Pine":[1,30],"Musk":[0,3],"Almond":[1,20],"Coffee":[1,18],"Jasmine":[0,5],"Tuberose":[1,11],"Cocoa":[0,32],"Sandalwood":[0,10],"Clementine":[0,25],"Blackberry":[0,33],"Creamy Woods":[0,20],"Kiwi":[1,15],"Lychee":[0,26],"Quince":[1,16],"Cupcake Accord":[1,27],"White Chocolate":[1,27],"Orchid":[1,10],"Orris":[1,33],"Strawberry":[0,33],"Raspberry":[0,33],"Blackcurrant":[0,27],"Violet":[0,34],"White Woods":[0,20],"Guava":[1,14],"Hibiscus":[1,34],"Coconut":[0,35],"Tobacco Leaf":[0,18],"Spices":[1,2],"Tobacco Blossom":[0,18],"Dried Fruits":[1,17],"Lemon Zest":[0,15],"Artemisia":[1,1],"Pineapple":[1,13],"Geranium":[1,6],"Black Leather":[0,24],"Jasmine Sambac":[0,5],"Moss":[1,7],"Neroli":[0,9],"Kulfi":[1,25],"Rose":[0,13],"Violet Leaf":[0,34],"Lily of the Valley":[1,8],"Black Pepper":[1,2],"Ambergris Accord":[1,32],"Bourbon Vanilla":[0,0],"Lavandin":[0,6],"Nutmeg":[1,3],"Smoked Vetiver":[0,30],"Calabrian Bergamot":[0,1],"Airy Musk":[0,3],"Bourbon Geranium":[1,6],"Peru Balsam":[1,28],"Guaiac Wood":[0,20],"Damask Rose":[0,13],"Incense":[0,28],"Red Apple":[0,29],"Wild Berries":[0,33],"Raspberry Blossom":[0,33],"Vanilla Flower":[1,10],"Sugared Moss":[1,7],"Calabrian Lemon":[0,15],"Turkish Rose":[0,13],"Sweet Accord":[1,26],"White Musk":[0,3],"Powdery Accord":[0,3],"Soft Musk":[0,3],"Brown Sugar":[1,26],"Freesia":[1,35],"Apple":[0,29],"Marshmallow":[1,24],"Whipped Cream":[1,25],"Sugar":[1,26],"Woody Amber":[0,2],"Fir Balsam":[1,28],"Caramel":[1,23],"Coumarin":[0,8],"Italian Bergamot":[0,1],"White Amber":[0,2],"African Rosemary":[1,5],"Oud":[0,20],"Haitian Vetiver":[0,30],"Black Orchid":[1,10],"Dark Chocolate":[0,32],"Elemi":[1,28],"Praline":[1,22],"Cashmere Wood":[0,20],"Frankincense":[1,29],"Pimento":[1,2],"Papyrus":[0,20],"Suede":[0,24],"Mystikal":[0,28],"Akigalawood":[0,20],"Apple Hookah Accord":[0,29],"Passion Fruit":[1,12],"Labdanum":[0,2],"Rosewood":[0,20],"Bulgarian Rose":[0,13],"Laotian Oud":[0,20],"Calone":[1,32],"Hedione":[0,5],"Seaweed":[1,31],"Ambrox":[0,2],"Hazelnut":[1,21],"Cistus":[1,28],"Ambergris":[1,32],"Cashmeran":[0,20],"Coconut Powder":[0,35],"Heliotrope":[1,33],"Madagascar Vanilla":[0,0],"Palo Santo":[0,20],"Caraway":[1,0],"Mariposa Flower":[1,5],"Nectarine Blossom":[0,9],"Davana":[1,1],"Ylang Ylang":[0,5],"Lotus":[1,9],"Fruity Notes":[0,33],"Everlasting Flower":[1,9],"Osmanthus":[0,9]};
+var notesTrigger=null;
+function openNotes(btn){
+  var key=btn.closest(".card").getAttribute("data-k");
+  var name=items[key+"-50"].name, notes=NOTES[name]||[];
+  $("notesTitle").textContent=name;
+  var parent=$("notesPyramid");parent.textContent="";
+  ["Top Notes","Heart Notes","Base Notes"].forEach(function(label,i){
+    var tier=document.createElement("section");tier.className="pyramid-tier";
+    var title=document.createElement("h3");title.textContent=label;tier.appendChild(title);
+    var grid=document.createElement("div");grid.className="ingredient-grid";
+    (notes[i]||"").split(",").map(function(s){return s.trim()}).filter(Boolean).forEach(function(n){
+      var chip=document.createElement("div");chip.className="ingredient";
+      var photo=document.createElement("span");var tile=NOTE_PHOTO_MAP[n];
+      photo.className="ingredient-photo "+(tile?(tile[0]?"atlas-b":"atlas-a"):"abstract");
+      photo.setAttribute("aria-hidden","true");
+      if(tile){photo.style.backgroundPosition=(tile[1]%6)*20+"% "+Math.floor(tile[1]/6)*20+"%"}else{photo.textContent="✦"}
+      var text=document.createElement("span");text.textContent=n;chip.appendChild(photo);chip.appendChild(text);grid.appendChild(chip);
+    });
+    tier.appendChild(grid);parent.appendChild(tier);
+  });
+  var dialog=$("notesDialog");notesTrigger=btn;
+  if(typeof dialog.showModal==="function"){dialog.showModal()}else{dialog.classList.add("fallback");dialog.setAttribute("open","");$("notesDialog").querySelector(".notes-close").focus()}
+  document.body.classList.add("notes-open");dialog.scrollTop=0;
+}
+function resetNotes(){document.body.classList.remove("notes-open");if(notesTrigger){notesTrigger.focus({preventScroll:true});notesTrigger=null}}
+function closeNotes(){var dialog=$("notesDialog");if(typeof dialog.close==="function"){dialog.close()}else{dialog.removeAttribute("open");resetNotes()}}
+$("notesDialog").addEventListener("close",resetNotes);
+$("notesDialog").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeNotes()});
 function pick(btn){Array.prototype.forEach.call(btn.parentNode.children,function(x){x.classList.remove("on")});btn.classList.add("on")}
 function addc(btn){
   var card=btn.parentNode,k=card.getAttribute("data-k")+"-"+card.querySelector(".sz .on").getAttribute("data-s");

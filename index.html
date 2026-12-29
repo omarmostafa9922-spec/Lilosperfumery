@@ -148,7 +148,8 @@ var AR={
 "Please add at least one item":"من فضلك أضف منتجاً واحداً على الأقل","Please fill in your name, phone and address":"من فضلك اكتب الاسم ورقم الهاتف والعنوان",
 "Name:":"الاسم:","Phone:":"رقم الهاتف:","Address:":"العنوان:","Notes:":"ملاحظات:","New order from Lilo’s 🛍️":"طلب جديد من Lilo’s 🛍️","Scents:":"العطور:"
 };
-var EN=Object.keys(AR).reduce(function(o,k){o[AR[k]]=k;return o},{});\nfunction tr(v){return SITE_LANG==="ar"?(AR[v]||v):(EN[v]||v)}
+var EN=Object.keys(AR).reduce(function(o,k){o[AR[k]]=k;return o},{});
+function tr(v){return SITE_LANG==="ar"?(AR[v]||v):(EN[v]||v)}
 function applySiteLanguage(){
  var ar=SITE_LANG==="ar";
  document.documentElement.lang=ar?"ar":"en";

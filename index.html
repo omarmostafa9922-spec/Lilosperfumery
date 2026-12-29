@@ -126,7 +126,7 @@ body.notes-open{overflow:hidden}
 <textarea id="addr" rows="2" placeholder="Delivery address"></textarea>
 <textarea id="note" rows="2" placeholder="Notes (optional)"></textarea>
 <div class="err" id="err"></div>
-<a class="wa" id="send" href="#" target="_blank" rel="noopener" id="sendLabel">Send order on WhatsApp</a>
+<a class="wa" id="send" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
 </section>
 </main>
 <div id="bar" onclick="document.getElementById('cartbox').scrollIntoView({behavior:'smooth'})"><span id="barTxt"></span><b id="checkoutLabel">Checkout ›</b></div>
@@ -142,7 +142,7 @@ function applyLanguage(){
 var a=SITE_LANG==="ar";document.documentElement.lang=a?"ar":"en";$("langToggle").textContent=a?"English":"عربي";
 $("tagline").textContent=tr("Extrait de Parfum · Order in one tap on WhatsApp","إكستريت دي بارفان · اطلب بضغطة واحدة عبر واتساب");$("cartTitle").textContent=tr("Your Cart","سلة مشترياتك");
 $("name").placeholder=tr("Full name","الاسم بالكامل");$("phone").placeholder=tr("Phone number","رقم الهاتف");$("addr").placeholder=tr("Delivery address","عنوان التوصيل");$("note").placeholder=tr("Notes (optional)","ملاحظات (اختياري)");
-$("sendLabel").textContent=tr("Send order on WhatsApp","إرسال الطلب عبر واتساب");$("checkoutLabel").textContent=tr("Checkout ›","إتمام الطلب ›");$("discoveryTitle").textContent=tr("Build your Discovery Set","كوّن مجموعة الديسكفري");
+$("send").textContent=tr("Send order on WhatsApp","إرسال الطلب عبر واتساب");$("checkoutLabel").textContent=tr("Checkout ›","إتمام الطلب ›");$("discoveryTitle").textContent=tr("Build your Discovery Set","كوّن مجموعة الديسكفري");
 $("discoveryHint").textContent=tr("Pick any 6 scents from the store · 5 ml each · 250 EGP","اختار أي ٦ عطور من المتجر · كل عينة ٥ مل · ٢٥٠ EGP");$("dadd").textContent=tr("Add set to cart · 250 EGP","أضف المجموعة للسلة · ٢٥٠ EGP");
 $("tabs").querySelector('[data-t="m"]').textContent=tr("Men ♂","رجالي ♂");$("tabs").querySelector('[data-t="w"]').textContent=tr("Women ♀","حريمي ♀");$("tabs").querySelector('[data-t="u"]').textContent=tr("Unisex ⚥","يونيسكس ⚥");$("tabs").querySelector('[data-t="d"]').textContent=tr("Discovery Set","ديسكفري سيت");
 }

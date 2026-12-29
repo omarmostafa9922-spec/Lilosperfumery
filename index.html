@@ -158,7 +158,7 @@ function applySiteLanguage(){
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
  while((n=w.nextNode())){
   var p=n.parentElement;if(!p||p.closest(".card h3,.ingredient,#notesTitle,#notesPyramid,.note-row"))continue;
-  var raw=n.nodeValue,k=raw.trim();if(AR[k]||EN[k])n.nodeValue=raw.replace(k,tr(k));
+  var raw=n.nodeValue,k=raw.trim();if(AR[k]||EN[k]){var next=raw.replace(k,tr(k));if(next!==raw)n.nodeValue=next;}
  }
  document.querySelectorAll("[placeholder]").forEach(function(e){var v=e.getAttribute("placeholder");if(AR[v])e.setAttribute("placeholder",tr(v))});
  var b=document.getElementById("langToggle");if(b){b.textContent=ar?"English":"العربية";b.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى اللغة العربية")}
@@ -266,7 +266,7 @@ $("send").addEventListener("click",function(e){
   if(m)e.preventDefault();
 });
 ["name","phone","addr","note"].forEach(function(i){$(i).addEventListener("input",link)});
-build();render();tab("m");applySiteLanguage();languageObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+build();render();tab("m");applySiteLanguage();languageObserver.observe(document.body,{childList:true,subtree:true});
 </script>
 </body>
 </html>
